@@ -128,7 +128,7 @@ internal fun MainHome(
             val model = remember(info) { buildSubscriptionInfoUiModel(info, System.currentTimeMillis()) }
             SubscriptionStrip(
                 model = model,
-                onInvite = if (isFreedomGroup(group.remarks)) ({ onAction(MainAction.OpenInvite) }) else null,
+                onInvite = if (group.isFreedomAccount) ({ onAction(MainAction.OpenInvite) }) else null,
             )
         }
 
@@ -640,7 +640,3 @@ internal fun splitServerName(remarks: String): Pair<String?, String> {
     val rest = trimmed.substring(space + 1).trim()
     return if (rest.isEmpty()) null to trimmed else head to rest
 }
-
-/** The account subscription imported by Freedom VPN (see FreedomImporter.SUBSCRIPTION_NAME). */
-internal fun isFreedomGroup(remarks: String): Boolean =
-    remarks == com.v2ray.ang.freedom.FreedomImporter.SUBSCRIPTION_NAME

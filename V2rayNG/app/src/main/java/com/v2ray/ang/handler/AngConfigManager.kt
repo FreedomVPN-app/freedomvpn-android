@@ -24,6 +24,7 @@ import com.v2ray.ang.fmt.V2rayNFmt
 import com.v2ray.ang.fmt.VlessFmt
 import com.v2ray.ang.fmt.VmessFmt
 import com.v2ray.ang.fmt.WireguardFmt
+import com.v2ray.ang.freedom.FreedomImporter
 import com.v2ray.ang.util.HttpUtil
 import com.v2ray.ang.util.JsonUtil
 import com.v2ray.ang.util.LogUtil
@@ -564,6 +565,12 @@ object AngConfigManager {
                 it.subscription.lastUpdated = System.currentTimeMillis()
                 // Replaced on every successful update so the box disappears if the panel stops sending the headers.
                 it.subscription.usageInfo = usageInfo
+                autoSubscriptionName(
+                    remarks = it.subscription.remarks,
+                    url = it.subscription.url,
+                    title = usageInfo?.title,
+                    isAccount = FreedomImporter.isAccountSubscription(it.subscription),
+                )?.let { name -> it.subscription.remarks = name }
                 MmkvManager.encodeSubscription(it.guid, it.subscription)
                 LogUtil.i(AppConfig.TAG, "Subscription updated: ${it.subscription.remarks}, $count configs")
                 return SubscriptionUpdateResult(
@@ -649,10 +656,27 @@ object AngConfigManager {
         }
         val uri = URI(Utils.fixIllegalUrl(url))
         val subItem = SubscriptionItem()
-        subItem.remarks = uri.fragment ?: "Freedom VPN"
+        // Another service's link has no name yet: show its host until its Profile-Title arrives.
+        // "Freedom VPN" is reserved for the account subscription (see FreedomImporter.isAccountLink).
+        subItem.remarks = uri.fragment?.takeIf { it.isNotBlank() } ?: uri.host ?: url
         subItem.url = url
         MmkvManager.encodeSubscription("", subItem)
         return 1
+    }
+
+    /**
+     * New tab name for a subscription of another service, or null to keep the current one.
+     * Replaces only names the app made up: the link's host, or "Freedom VPN" that older versions
+     * gave to every link without a #name. A name the user typed is kept.
+     */
+    internal fun autoSubscriptionName(remarks: String, url: String, title: String?, isAccount: Boolean): String? {
+        if (isAccount) return null
+        val host = runCatching { URI(Utils.fixIllegalUrl(url)).host }.getOrNull()
+        val isMadeUp = remarks == FreedomImporter.SUBSCRIPTION_NAME || (host != null && remarks == host)
+        if (!isMadeUp) return null
+        val name = title?.trim()?.take(40)?.takeIf { it.isNotEmpty() && it != FreedomImporter.SUBSCRIPTION_NAME }
+            ?: host
+        return name?.takeIf { it != remarks }
     }
 
     /** Generates a description for the profile.

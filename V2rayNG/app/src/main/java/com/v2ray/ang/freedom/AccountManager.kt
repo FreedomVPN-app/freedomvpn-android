@@ -2,6 +2,7 @@ package com.v2ray.ang.freedom
 
 import android.content.Context
 import com.v2ray.ang.AppConfig
+import com.v2ray.ang.dto.entities.SubscriptionItem
 import com.v2ray.ang.handler.AngConfigManager
 import com.v2ray.ang.handler.MmkvManager
 import com.v2ray.ang.handler.SettingsManager
@@ -253,7 +254,7 @@ object FreedomImporter {
         if (subId != null) {
             // An earlier account's subscription (another sign-in) would show a second "Freedom VPN" tab.
             subs.filter {
-                it.guid != subId && it.subscription.remarks == SUBSCRIPTION_NAME &&
+                it.guid != subId && isAccountLink(it.subscription.url) &&
                     it.subscription.url.substringBefore('#').trim() != baseUrl
             }.forEach { SettingsManager.removeSubscriptionWithDefault(it.guid) }
             showSubscription(subId)
@@ -273,4 +274,21 @@ object FreedomImporter {
     }
 
     const val SUBSCRIPTION_NAME = "Freedom VPN"
+
+    /**
+     * True for the subscription imported from a Freedom VPN account. Sign-in stores the link with a
+     * "#Freedom VPN" fragment; links of other services never get it, so a tab name alone is not proof.
+     */
+    fun isAccountSubscription(sub: SubscriptionItem): Boolean {
+        val accountUrl = AccountManager.subscriptionUrl()?.substringBefore('#')?.trim()
+        if (!accountUrl.isNullOrEmpty() && sub.url.substringBefore('#').trim() == accountUrl) return true
+        return isAccountLink(sub.url)
+    }
+
+    internal fun isAccountLink(url: String): Boolean {
+        val fragment = url.substringAfter('#', "")
+        if (fragment.isEmpty()) return false
+        val decoded = runCatching { java.net.URLDecoder.decode(fragment, "UTF-8") }.getOrDefault(fragment)
+        return decoded.trim() == SUBSCRIPTION_NAME
+    }
 }

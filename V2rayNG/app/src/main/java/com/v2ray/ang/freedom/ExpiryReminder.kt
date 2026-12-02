@@ -71,10 +71,8 @@ object ExpiryReminder {
 
     /** Expiry (epoch seconds) of the subscription imported from the account, if known. */
     private fun accountExpiry(): Long? {
-        val accountUrl = AccountManager.subscriptionUrl()?.substringBefore('#')?.trim()
         val sub = MmkvManager.decodeSubscriptions().firstOrNull {
-            val url = it.subscription.url.substringBefore('#').trim()
-            (accountUrl != null && url == accountUrl) || it.subscription.remarks == FreedomImporter.SUBSCRIPTION_NAME
+            FreedomImporter.isAccountSubscription(it.subscription)
         } ?: return null
         return sub.subscription.usageInfo?.expire?.takeIf { it > 0 }
     }

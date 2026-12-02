@@ -86,6 +86,7 @@ fun GroupPagerPage(
     onRemoveServer: (String, String) -> Unit,
     usageInfo: SubscriptionUsageInfo?,
     groupTitle: String,
+    isFreedomAccount: Boolean,
     onOpenLink: (String) -> Unit,
     contentPadding: PaddingValues
 ) {
@@ -147,7 +148,7 @@ fun GroupPagerPage(
                 fallbackTitle = groupTitle,
                 onOpenLink = onOpenLink,
                 onRefresh = { mainViewModel.onAction(MainAction.UpdateGroupSubscription(groupId)) },
-                onInvite = if (isFreedomGroup(groupTitle)) ({ mainViewModel.onAction(MainAction.OpenInvite) }) else null,
+                onInvite = if (isFreedomAccount) ({ mainViewModel.onAction(MainAction.OpenInvite) }) else null,
                 modifier = Modifier
                     .align(Alignment.TopCenter)
                     .onSizeChanged { infoHeightPx = it.height }

@@ -299,6 +299,7 @@ fun MainScreen(
                             onRemoveServer = removeServer,
                             usageInfo = group.usageInfo,
                             groupTitle = group.remarks,
+                            isFreedomAccount = group.isFreedomAccount,
                             onOpenLink = { url -> onAction(MainAction.OpenSubscriptionLink(url)) },
                             contentPadding = PaddingValues(
                                 start = 0.dp,
