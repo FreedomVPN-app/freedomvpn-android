@@ -38,7 +38,7 @@ enum class MainMoreMenuAction(@StringRes val labelRes: Int) {
     TestAll(R.string.title_ping_all_server),
     TestAllRealPing(R.string.title_real_ping_all_server),
     UpdateSubscriptions(R.string.title_sub_update),
-    /** Freedom VPN: removes the subscription shown on the open tab (not the account one). */
+    /** Freedom VPN: removes the subscription shown on the open tab. */
     DeleteSubscription(R.string.freedom_delete_subscription)
 }
 

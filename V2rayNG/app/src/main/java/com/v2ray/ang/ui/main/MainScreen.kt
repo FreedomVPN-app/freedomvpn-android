@@ -36,7 +36,6 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.v2ray.ang.AppConfig
 import com.v2ray.ang.dto.entities.ProfileItem
 import com.v2ray.ang.ui.compose.LocalDarkTheme
 import com.v2ray.ang.ui.compose.QRCodeDialog
@@ -69,8 +68,8 @@ fun MainScreen(
     var showDelInvalidConfirm by remember { mutableStateOf(false) }
     var deleteSubscriptionId by rememberSaveable { mutableStateOf<String?>(null) }
     val openGroup = uiState.groups.firstOrNull { it.id == uiState.selectedGroupId }
-    val canDeleteSubscription = openGroup != null && !openGroup.isFreedomAccount &&
-        openGroup.id != AppConfig.DEFAULT_SUBSCRIPTION_ID
+    val canDeleteSubscription = openGroup != null
+    val deleteSubscriptionGroup = deleteSubscriptionId?.let { id -> uiState.groups.firstOrNull { it.id == id } }
     var showRemoveConfirm by rememberSaveable(stateSaver = ServerDeleteTarget.Saver) {
         mutableStateOf<ServerDeleteTarget?>(null)
     }
@@ -137,7 +136,8 @@ fun MainScreen(
         showRemoveConfirm = showRemoveConfirm,
         onDismissRemove = { showRemoveConfirm = null },
         onConfirmRemove = { guid -> showRemoveConfirm = null; onAction(MainAction.RemoveServer(guid)) },
-        deleteSubscriptionName = deleteSubscriptionId?.let { id -> uiState.groups.firstOrNull { it.id == id }?.remarks },
+        deleteSubscriptionName = deleteSubscriptionGroup?.remarks,
+        deleteSubscriptionIsAccount = deleteSubscriptionGroup?.isFreedomAccount == true,
         onDismissDeleteSubscription = { deleteSubscriptionId = null },
         onConfirmDeleteSubscription = {
             deleteSubscriptionId?.let { onAction(MainAction.RemoveSubscription(it)) }

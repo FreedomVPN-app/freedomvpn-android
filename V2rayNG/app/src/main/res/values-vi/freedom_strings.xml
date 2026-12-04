@@ -38,4 +38,5 @@
     <string name="freedom_delete_subscription">Xóa gói đăng ký</string>
     <string name="freedom_confirm_delete_subscription">Xóa gói đăng ký này và tất cả máy chủ của nó?</string>
     <string name="freedom_subscription_deleted">Đã xóa gói đăng ký</string>
+    <string name="freedom_confirm_delete_account_subscription">Các máy chủ Freedom VPN sẽ biến mất và VPN sẽ ngừng hoạt động. Đăng nhập lại tài khoản để khôi phục. Xóa?</string>
 </resources>

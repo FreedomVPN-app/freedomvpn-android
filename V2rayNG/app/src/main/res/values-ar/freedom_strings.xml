@@ -43,4 +43,5 @@
     <string name="freedom_delete_subscription">حذف الاشتراك</string>
     <string name="freedom_confirm_delete_subscription">حذف هذا الاشتراك وجميع خوادمه؟</string>
     <string name="freedom_subscription_deleted">تم حذف الاشتراك</string>
+    <string name="freedom_confirm_delete_account_subscription">ستختفي خوادم Freedom VPN وسيتوقف الـ VPN عن العمل. يمكن استعادتها بتسجيل الدخول إلى الحساب مجددًا. حذف؟</string>
 </resources>
