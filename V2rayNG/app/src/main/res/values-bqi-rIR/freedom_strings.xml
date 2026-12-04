@@ -36,4 +36,7 @@
     <string name="freedom_invite_share_text">به Freedom VPN بپیوند — VPN سریع و پایدار: %1$s</string>
     <string name="freedom_invite">دعوت از دوستان</string>
     <string name="freedom_home_traffic_unlimited">%1$s · بدون محدودیت</string>
+    <string name="freedom_delete_subscription">حذف اشتراک</string>
+    <string name="freedom_confirm_delete_subscription">این اشتراک و همه سرورهایش حذف شود؟</string>
+    <string name="freedom_subscription_deleted">اشتراک حذف شد</string>
 </resources>

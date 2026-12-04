@@ -40,4 +40,7 @@
     <string name="freedom_invite_share_text">انضم إلى Freedom VPN — شبكة VPN سريعة ومستقرة: %1$s</string>
     <string name="freedom_invite">دعوة صديق</string>
     <string name="freedom_home_traffic_unlimited">%1$s · بلا حدود</string>
+    <string name="freedom_delete_subscription">حذف الاشتراك</string>
+    <string name="freedom_confirm_delete_subscription">حذف هذا الاشتراك وجميع خوادمه؟</string>
+    <string name="freedom_subscription_deleted">تم حذف الاشتراك</string>
 </resources>

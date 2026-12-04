@@ -298,6 +298,7 @@ class MainViewModel(
             MainAction.SortByTestResults -> sortByTestResultsAsync()
             MainAction.UpdateSubscriptions -> importConfigViaSub(uiState.value.selectedGroupId)
             is MainAction.UpdateGroupSubscription -> importConfigViaSub(action.groupId)
+            is MainAction.RemoveSubscription -> removeSubscriptionAsync(action.groupId)
             MainAction.ExportAll -> exportAllAsync()
             is MainAction.SelectGroup -> subscriptionIdChanged(action.groupId)
             is MainAction.SelectServer -> updateSelectedGuid(action.guid)
@@ -630,6 +631,25 @@ class MainViewModel(
                     throw cancelled
                 } catch (e: Exception) {
                     LogUtil.e(AppConfig.TAG, "Export failed", e)
+                    toastError(R.string.toast_failure)
+                }
+            }
+        }
+    }
+
+    /** Freedom VPN: removes a subscription with its servers from the server list's menu. */
+    private fun removeSubscriptionAsync(groupId: String) {
+        launchLoading {
+            withContext(ioDispatcher) {
+                try {
+                    dataSource.removeSubscription(groupId)
+                    cacheMutex.withLock { groupDataCache.clear() }
+                    setupGroupTab(forceRefresh = true)
+                    toast(dataSource.getString(R.string.freedom_subscription_deleted))
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
+                } catch (e: Exception) {
+                    LogUtil.e(AppConfig.TAG, "Delete subscription failed: $groupId", e)
                     toastError(R.string.toast_failure)
                 }
             }

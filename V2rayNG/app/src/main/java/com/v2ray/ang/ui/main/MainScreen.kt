@@ -36,6 +36,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.v2ray.ang.AppConfig
 import com.v2ray.ang.dto.entities.ProfileItem
 import com.v2ray.ang.ui.compose.LocalDarkTheme
 import com.v2ray.ang.ui.compose.QRCodeDialog
@@ -66,6 +67,10 @@ fun MainScreen(
     var showDelAllConfirm by remember { mutableStateOf(false) }
     var showDelDuplicateConfirm by remember { mutableStateOf(false) }
     var showDelInvalidConfirm by remember { mutableStateOf(false) }
+    var deleteSubscriptionId by rememberSaveable { mutableStateOf<String?>(null) }
+    val openGroup = uiState.groups.firstOrNull { it.id == uiState.selectedGroupId }
+    val canDeleteSubscription = openGroup != null && !openGroup.isFreedomAccount &&
+        openGroup.id != AppConfig.DEFAULT_SUBSCRIPTION_ID
     var showRemoveConfirm by rememberSaveable(stateSaver = ServerDeleteTarget.Saver) {
         mutableStateOf<ServerDeleteTarget?>(null)
     }
@@ -131,7 +136,13 @@ fun MainScreen(
         onConfirmDelInvalid = { showDelInvalidConfirm = false; onAction(MainAction.RemoveInvalidServers) },
         showRemoveConfirm = showRemoveConfirm,
         onDismissRemove = { showRemoveConfirm = null },
-        onConfirmRemove = { guid -> showRemoveConfirm = null; onAction(MainAction.RemoveServer(guid)) }
+        onConfirmRemove = { guid -> showRemoveConfirm = null; onAction(MainAction.RemoveServer(guid)) },
+        deleteSubscriptionName = deleteSubscriptionId?.let { id -> uiState.groups.firstOrNull { it.id == id }?.remarks },
+        onDismissDeleteSubscription = { deleteSubscriptionId = null },
+        onConfirmDeleteSubscription = {
+            deleteSubscriptionId?.let { onAction(MainAction.RemoveSubscription(it)) }
+            deleteSubscriptionId = null
+        }
     )
 
     if (shareTarget != null) {
@@ -210,8 +221,10 @@ fun MainScreen(
                             MainMoreMenuAction.TestAll -> onAction(MainAction.TestAllServers)
                             MainMoreMenuAction.TestAllRealPing -> onAction(MainAction.TestRealAllServers)
                             MainMoreMenuAction.UpdateSubscriptions -> onAction(MainAction.UpdateSubscriptions)
+                            MainMoreMenuAction.DeleteSubscription -> deleteSubscriptionId = openGroup?.id
                         }
-                    }
+                    },
+                    canDeleteSubscription = canDeleteSubscription,
                 )
             },
             floatingActionButton = {},

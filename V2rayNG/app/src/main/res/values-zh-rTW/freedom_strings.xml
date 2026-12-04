@@ -35,4 +35,7 @@
     <string name="freedom_invite_share_text">加入 Freedom VPN — 快速穩定的 VPN：%1$s</string>
     <string name="freedom_invite">邀請朋友</string>
     <string name="freedom_home_traffic_unlimited">%1$s · 不限流量</string>
+    <string name="freedom_delete_subscription">刪除訂閱</string>
+    <string name="freedom_confirm_delete_subscription">刪除此訂閱及其所有伺服器？</string>
+    <string name="freedom_subscription_deleted">訂閱已刪除</string>
 </resources>

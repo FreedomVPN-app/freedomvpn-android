@@ -156,4 +156,7 @@
     <string name="freedom_invite_retry">Try again</string>
     <string name="freedom_invite_share_text">Join Freedom VPN — fast and stable VPN: %1$s</string>
     <string name="freedom_home_traffic_unlimited">%1$s · no limit</string>
+    <string name="freedom_delete_subscription">Delete subscription</string>
+    <string name="freedom_confirm_delete_subscription">Delete this subscription and all its servers?</string>
+    <string name="freedom_subscription_deleted">Subscription deleted</string>
 </resources>

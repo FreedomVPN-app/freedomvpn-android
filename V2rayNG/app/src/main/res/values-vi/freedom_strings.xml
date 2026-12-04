@@ -35,4 +35,7 @@
     <string name="freedom_invite_share_text">Dùng Freedom VPN — VPN nhanh và ổn định: %1$s</string>
     <string name="freedom_invite">Mời bạn bè</string>
     <string name="freedom_home_traffic_unlimited">%1$s · không giới hạn</string>
+    <string name="freedom_delete_subscription">Xóa gói đăng ký</string>
+    <string name="freedom_confirm_delete_subscription">Xóa gói đăng ký này và tất cả máy chủ của nó?</string>
+    <string name="freedom_subscription_deleted">Đã xóa gói đăng ký</string>
 </resources>

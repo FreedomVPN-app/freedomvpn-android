@@ -25,6 +25,7 @@ interface MainDataSource : Closeable {
     fun setSimpleMode(enabled: Boolean)
     fun shouldShowFreedomPromo(): Boolean
     fun dismissFreedomPromo()
+    fun removeSubscription(subId: String)
 
     fun getString(resId: Int): String
     fun getString(resId: Int, vararg formatArgs: Any): String

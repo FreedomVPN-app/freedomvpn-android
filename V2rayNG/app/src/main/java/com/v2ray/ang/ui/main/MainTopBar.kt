@@ -38,6 +38,8 @@ fun MainTopBar(
     onMenuClick: () -> Unit,
     onAction: (MainAction) -> Unit,
     onMoreMenuAction: (MainMoreMenuAction) -> Unit,
+    /** Freedom VPN: the open tab is a subscription the user may remove from the menu. */
+    canDeleteSubscription: Boolean = false,
     /** Freedom VPN: shown from the simple home screen — back arrow returns there. */
     onBackToHome: (() -> Unit)? = null,
 ) {
@@ -113,7 +115,7 @@ fun MainTopBar(
                         .heightIn(max = maxMenuHeight)
                         .verticalScrollbar(moreMenuScrollState)
                 ) {
-                    MoreMenuContent { action ->
+                    MoreMenuContent(canDeleteSubscription = canDeleteSubscription) { action ->
                         showMenu = false
                         onMoreMenuAction(action)
                     }

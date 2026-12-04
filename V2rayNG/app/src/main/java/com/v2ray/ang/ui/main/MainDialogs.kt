@@ -32,7 +32,18 @@ fun MainDialogs(
     showRemoveConfirm: ServerDeleteTarget?,
     onDismissRemove: () -> Unit,
     onConfirmRemove: (String) -> Unit,
+    deleteSubscriptionName: String? = null,
+    onDismissDeleteSubscription: () -> Unit = {},
+    onConfirmDeleteSubscription: () -> Unit = {},
 ) {
+    deleteSubscriptionName?.let { name ->
+        DeleteConfirmDialog(
+            message = stringResource(R.string.freedom_confirm_delete_subscription),
+            itemName = name,
+            onConfirm = onConfirmDeleteSubscription,
+            onDismiss = onDismissDeleteSubscription
+        )
+    }
     if (showDelAllConfirm) {
         DeleteConfirmDialog(
             message = stringResource(R.string.confirm_delete_visible_profiles),

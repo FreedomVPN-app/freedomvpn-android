@@ -139,6 +139,10 @@ class MainRepository(
         return System.currentTimeMillis() >= hiddenUntil
     }
 
+    override fun removeSubscription(subId: String) {
+        SettingsManager.removeSubscriptionWithDefault(subId)
+    }
+
     override fun dismissFreedomPromo() {
         val until = System.currentTimeMillis() + java.util.concurrent.TimeUnit.DAYS.toMillis(7)
         MmkvManager.encodeSettings(AppConfig.PREF_FREEDOM_PROMO_HIDDEN_UNTIL, until.toString())
