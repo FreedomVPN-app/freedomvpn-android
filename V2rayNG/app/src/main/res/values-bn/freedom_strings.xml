@@ -39,5 +39,4 @@
     <string name="freedom_delete_subscription">সাবস্ক্রিপশন মুছুন</string>
     <string name="freedom_confirm_delete_subscription">এই সাবস্ক্রিপশন ও এর সব সার্ভার মুছবেন?</string>
     <string name="freedom_subscription_deleted">সাবস্ক্রিপশন মুছে ফেলা হয়েছে</string>
-    <string name="freedom_confirm_delete_account_subscription">Freedom VPN সার্ভারগুলো মুছে যাবে এবং VPN কাজ করবে না। আবার অ্যাকাউন্টে লগ ইন করলে ফিরে আসবে। মুছবেন?</string>
 </resources>

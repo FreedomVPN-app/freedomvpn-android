@@ -33,16 +33,12 @@ fun MainDialogs(
     onDismissRemove: () -> Unit,
     onConfirmRemove: (String) -> Unit,
     deleteSubscriptionName: String? = null,
-    deleteSubscriptionIsAccount: Boolean = false,
     onDismissDeleteSubscription: () -> Unit = {},
     onConfirmDeleteSubscription: () -> Unit = {},
 ) {
     deleteSubscriptionName?.let { name ->
         DeleteConfirmDialog(
-            message = stringResource(
-                if (deleteSubscriptionIsAccount) R.string.freedom_confirm_delete_account_subscription
-                else R.string.freedom_confirm_delete_subscription
-            ),
+            message = stringResource(R.string.freedom_confirm_delete_subscription),
             itemName = name,
             onConfirm = onConfirmDeleteSubscription,
             onDismiss = onDismissDeleteSubscription

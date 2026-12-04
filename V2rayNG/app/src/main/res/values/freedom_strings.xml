@@ -159,5 +159,4 @@
     <string name="freedom_delete_subscription">Delete subscription</string>
     <string name="freedom_confirm_delete_subscription">Delete this subscription and all its servers?</string>
     <string name="freedom_subscription_deleted">Subscription deleted</string>
-    <string name="freedom_confirm_delete_account_subscription">Freedom VPN servers will disappear and the VPN will stop working. To get them back, sign in to your account again. Delete?</string>
 </resources>

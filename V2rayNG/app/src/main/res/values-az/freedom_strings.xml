@@ -39,5 +39,4 @@
     <string name="freedom_delete_subscription">Abunəliyi sil</string>
     <string name="freedom_confirm_delete_subscription">Bu abunəlik və bütün serverləri silinsin?</string>
     <string name="freedom_subscription_deleted">Abunəlik silindi</string>
-    <string name="freedom_confirm_delete_account_subscription">Freedom VPN serverləri silinəcək və VPN işləməyəcək. Hesaba yenidən daxil olmaqla bərpa edə bilərsiniz. Silinsin?</string>
 </resources>

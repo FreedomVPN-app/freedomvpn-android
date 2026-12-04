@@ -163,5 +163,4 @@
     <string name="freedom_delete_subscription">Удалить подписку</string>
     <string name="freedom_confirm_delete_subscription">Удалить подписку и все её серверы?</string>
     <string name="freedom_subscription_deleted">Подписка удалена</string>
-    <string name="freedom_confirm_delete_account_subscription">Серверы Freedom VPN пропадут, и VPN перестанет работать. Вернуть их можно, снова войдя в аккаунт. Удалить?</string>
 </resources>

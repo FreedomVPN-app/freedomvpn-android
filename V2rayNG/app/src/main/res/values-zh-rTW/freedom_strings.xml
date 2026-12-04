@@ -38,5 +38,4 @@
     <string name="freedom_delete_subscription">刪除訂閱</string>
     <string name="freedom_confirm_delete_subscription">刪除此訂閱及其所有伺服器？</string>
     <string name="freedom_subscription_deleted">訂閱已刪除</string>
-    <string name="freedom_confirm_delete_account_subscription">Freedom VPN 伺服器將消失，VPN 將無法使用。重新登入帳戶即可恢復。確定刪除？</string>
 </resources>
